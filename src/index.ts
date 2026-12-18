@@ -5,11 +5,11 @@ config();
 
 const app = new App({
     token: process.env.SLACK_BOT_TOKEN!,
-    signingSecret: process.env.SLACK_SIGNING_SECRET!,
+    signingSecret: process.env.SLACK_SIGNING_SECRET!
 });
 
 (async () => {
-    app.event("member_joined_channel", async ({event, say, client}) => {
+    app.event("member_joined_channel", async ({event, say, client, context}) => {
         const welcome = async () => {
             const msg = await say(`I welcome <@${event.user}>... you should feel honored`);
             if (msg.ts && msg.channel) {
@@ -21,8 +21,8 @@ const app = new App({
             }
         }
 
-        if(event.channel == process.env.CHANNEL_ID) {
-            if (event.user == process.env.APP_ID) {
+        if(event.channel == process.env.CHANNEL_ID!) {
+            if (event.user == context.botUserId) {
                 await say(`Do not welcome me... I am the one who welcomes!`);
             } else {
                 await welcome();
