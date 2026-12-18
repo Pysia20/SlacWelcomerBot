@@ -9,9 +9,20 @@ const app = new App({
 });
 
 (async () => {
-    app.event("member_joined_channel", async ({event, say}) => {
+    app.event("member_joined_channel", async ({event, say, client}) => {
+        const welcome = async () => {
+            const msg = await say(`I welcome <@${event.user}>... you should feel honored`);
+            if (msg.ts && msg.channel) {
+                await client.reactions.add({
+                channel: msg.channel,
+                timestamp: msg.ts,
+                name: "partying_face",
+            });
+            }
+        }
+
         if(event.channel == process.env.channel_id) {
-            await say(`I welcome <@${event.user}>... you should feel honored`)
+            await welcome();
         }
     });
 
