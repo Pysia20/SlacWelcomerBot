@@ -15,7 +15,7 @@ const app = new App({
         }
     });
 
-    app.message('welcome', async ({ message, say }) => {
+    app.message(/^(hi|hello|hey|welcome|greetings|howdy).*/, async ({ message, client, say }) => {
     if (
         message.subtype === undefined ||
         message.subtype === 'bot_message' ||
@@ -23,15 +23,22 @@ const app = new App({
         message.subtype === 'thread_broadcast'
     ) {
         const choice = Math.floor(Math.random() * 3);
+        const react = async () => {
+            await client.reactions.add({
+                channel: message.channel,
+                timestamp: message.ts,
+                name: "face_with_raised_eyebrow",
+            })
+        }
         switch (choice) {
             case 0:
                 await say(`<@${message.user}>... only I can welcome people here :triumph:`);
                 break;
             case 1:
-                await say(`but... what is my purpuse then?`);
+                await say(`but... what is my purpose then?`);
                 break;
             case 2:
-                await say(`<@${message.user}> YOU CAN'T DO THIS TO ME!`);
+                await react();
                 break;
             default:
                 await say(`guh?`);
