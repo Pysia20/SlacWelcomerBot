@@ -21,8 +21,12 @@ const app = new App({
             }
         }
 
-        if(event.channel == process.env.channel_id) {
-            await welcome();
+        if(event.channel == process.env.CHANNEL_ID) {
+            if (event.user == process.env.APP_ID) {
+                await say(`Do not welcome me... I am the one who welcomes!`);
+            } else {
+                await welcome();
+            }
         }
     });
 
