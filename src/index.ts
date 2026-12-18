@@ -23,22 +23,23 @@ const app = new App({
         message.subtype === 'thread_broadcast'
     ) {
         const choice = Math.floor(Math.random() * 3);
-        const react = async () => {
+        const react = async (msg: string) => {
+            await say(msg);
             await client.reactions.add({
                 channel: message.channel,
                 timestamp: message.ts,
                 name: "face_with_raised_eyebrow",
-            })
+            });
         }
         switch (choice) {
             case 0:
-                await say(`<@${message.user}>... only I can welcome people here :triumph:`);
+                await react(`<@${message.user}>... only I can welcome people here :triumph:`);
                 break;
             case 1:
-                await say(`but... what is my purpose then?`);
+                await react(`but... what is my purpose then?`);
                 break;
             case 2:
-                await react();
+                await react(`<@${message.user}> YOU CAN'T DO THIS TO ME!`);
                 break;
             default:
                 await say(`guh?`);
